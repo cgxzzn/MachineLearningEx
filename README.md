@@ -1,5 +1,7 @@
 # 情绪识别方法研究
 
+本次新增的个人训练代码和实验记录已单独整理到 [个人训练项目](个人训练项目/README.md)。
+
 [课程报告](情绪识别方法研究报告.docx) 比较了线性 SVM、CNN、BiLSTM 和 Transformer 在 MELD 单句文本、RAVDESS 语音和歌唱、DEAP 和 DREAMER 脑电效价与唤醒度上的表现。[实验汇总](results/课设实验汇总.csv) 包含测试指标与逐次运行目录。DEAP 使用完整的 `dataset/archive(1).zip`，其中有 32 个受试者文件，DREAMER 使用 `dataset/archive.zip`。
 
 ## 安装

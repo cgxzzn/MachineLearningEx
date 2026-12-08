@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.vs/
+/dataset/
+/数据/
+/模型/
+/results/
+~$*.docx

@@ -2,6 +2,8 @@
 
 这份说明记录截至 2026-12-08 的交接信息。新对话开始时，请先让 Codex 阅读本文件、`README.md` 和相关代码，再核对新电脑的实际环境；不要把这里的硬件或数据状态当作新电脑的检测结果。
 
+个人训练代码现已复制到 [个人训练项目](个人训练项目/README.md)。2026-12-08 的 MELD 训练结果也已移到该目录的 `results/` 中；该结果目录被 Git 忽略。后续个人实验请在这个独立目录运行，新电脑需自行准备数据。
+
 ## 项目与仓库
 
 - 当前仓库是从 [SHM-white/MachineLearningEx](https://github.com/SHM-white/MachineLearningEx) 复制到 [cgxzzn/MachineLearningEx](https://github.com/cgxzzn/MachineLearningEx) 的课程项目。
@@ -29,4 +31,4 @@
 
 ## 新对话的第一句话
 
-> 请先阅读仓库中的 `CONTINUE.md` 和 `README.md`，检查这台电脑的 Python、CUDA、数据文件和组员给我的模型文件，然后带我一步步完成一次可复现的训练实践。数据由我自己准备；先不要直接开始长时间训练。
+> 请先阅读仓库中的 `CONTINUE.md` 和 `个人训练项目/README.md`，以 `个人训练项目` 为工作目录，检查这台电脑的 Python、CUDA、数据文件和组员给我的模型文件，然后带我一步步完成一次可复现的训练实践。数据由我自己准备；先不要直接开始长时间训练。
