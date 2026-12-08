@@ -52,3 +52,5 @@ python -m tensorboard.main --logdir results --port 6006
 结果保存在 `results/组员实验复现/`。每项有 `status.json`、`console.log` 和 `attempt-001/` 下的训练输出；全部结束后生成 `任务状态.csv`、`模型指标.csv`。失败项目默认跳过，排查日志后可加 `--retry-failed` 重试。该目录已被 `.gitignore` 排除。
 
 批量任务结束后，可运行 `python package_teammate_results.py` 生成独立的 `results/组员实验复现_汇总包/` 和同名 ZIP。加 `--wait` 会等待批量任务结束再自动打包。汇总包包括参数、指标、图表、逐项预测与样本划分，以及和组员原结果的对比分析；权重仍保存在原训练结果目录。
+
+`python run_teammate_pipeline.py` 会续跑未完成项目、重试失败项目，并在末尾自动打包。它适合交给系统后台任务执行，进度记录在 `results/组员实验复现_流水线状态.json`。
