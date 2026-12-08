@@ -8,15 +8,19 @@
 
 安装 `requirements.txt` 中的依赖。当前电脑的 Conda 环境 `pattern-lab311` 已安装 PyTorch CPU 版、TensorBoard 和 tqdm；这套安装不会随仓库同步。另一台 NVIDIA 电脑应按 [PyTorch 官方安装页](https://pytorch.org/get-started/locally/)选择与其驱动兼容的 CUDA 版。
 
-## 运行一次 MELD 实验
+## 修改配置后运行
 
-先把终端切换到本目录，并激活已安装依赖的 Python 环境。下面的命令只运行 MELD 上的 SVM 和 CNN；`--seed 2006` 是本次已完成实验使用的随机种子，可按需要更改。
+打开 [train_config.json](train_config.json)，修改数据集、数据路径、模型和训练参数，保存文件。然后在 Visual Studio 中运行**本目录的** `main.py`，无需填写脚本参数；它会自动读取同目录的配置文件。也可以先把终端切换到本目录，并激活已安装依赖的 Python 环境，再运行：
 
 ```powershell
-python main.py --dataset meld --data "../数据/MELD" --models svm cnn --device cpu --seed 2006
+python main.py
 ```
 
-指定 `--device cuda` 前先确认当前 Python 环境的 `torch.cuda.is_available()` 为 `True`。程序一次运行一个数据集；不指定 `--models` 时会运行 SVM、CNN、BiLSTM 和 Transformer。其他数据集也需要通过 `--data` 指向相应文件或目录。
+配置中的 `data` 和 `output` 路径相对于 `train_config.json` 所在目录；可写一个路径或多个路径。`models` 中只写想训练的模型，候选值为 `svm`、`cnn`、`lstm`、`transformer`。`target` 仅用于 DEAP 和 DREAMER，可填 `valence` 或 `arousal`；其他数据集保持 `null`。`text_max_len` 仅用于 MELD，`null` 表示使用程序默认值。`eeg_baseline`、`svm_tune`、`unweighted` 使用 JSON 的 `true` 或 `false`。`seed` 是随机种子，`epochs` 是最大轮数，`batch_size` 是每批样本数，`learning_rate` 是学习率，`patience` 是早停耐心值。
+
+当前配置对应已完成的 MELD、SVM 与 CNN、CPU、种子 2006 实验。再次运行会创建新的独立结果目录。指定 `"device": "cuda"` 前先确认当前 Python 环境的 `torch.cuda.is_available()` 为 `True`。程序一次运行一个数据集。
+
+原命令行方式仍可使用。例如 `python main.py --dataset meld --data "../数据/MELD" --models svm cnn --device cpu --seed 42`。传入任何命令行参数时不会自动读取默认配置；如需指定其他配置文件可用 `python main.py --config 路径`。同一参数同时存在于配置和命令行时，以命令行参数为准。
 
 训练时终端显示每批进度。另开一个终端，在本目录运行以下命令，再用浏览器打开 `http://localhost:6006` 查看 TensorBoard 曲线：
 

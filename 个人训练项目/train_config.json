@@ -1,0 +1,21 @@
+{
+  "dataset": "meld",
+  "data": ["../数据/MELD"],
+  "models": ["svm", "cnn"],
+  "target": null,
+  "seed": 2006,
+  "epochs": 25,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "patience": 5,
+  "pooling": "mean",
+  "grad_clip": 1.0,
+  "context_window": 0,
+  "text_max_len": null,
+  "eeg_baseline": false,
+  "svm_tune": false,
+  "unweighted": false,
+  "device": "cpu",
+  "threads": 4,
+  "output": "results"
+}

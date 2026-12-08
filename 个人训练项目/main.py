@@ -25,9 +25,61 @@ matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
 
+def config_to_argv(path: Path) -> list[str]:
+    """Convert one JSON experiment configuration to validated CLI options."""
+    path = path.resolve()
+    config = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(config, dict):
+        raise ValueError("训练配置文件的最外层必须是 JSON 对象。")
+    fields = {
+        "dataset", "data", "models", "target", "seed", "epochs", "batch_size",
+        "learning_rate", "patience", "pooling", "grad_clip", "context_window",
+        "text_max_len", "eeg_baseline", "svm_tune", "unweighted", "device",
+        "threads", "output",
+    }
+    unknown = config.keys() - fields
+    if unknown:
+        raise ValueError(f"训练配置文件含未知参数：{', '.join(sorted(unknown))}")
+    flags = {"eeg_baseline", "svm_tune", "unweighted"}
+    result = []
+    for name, value in config.items():
+        option = "--" + name.replace("_", "-")
+        if name in flags:
+            if not isinstance(value, bool):
+                raise ValueError(f"{name} 必须是 true 或 false。")
+            if value:
+                result.append(option)
+        elif value is None:
+            continue
+        elif name in {"data", "models"}:
+            if name == "data" and isinstance(value, str):
+                value = [value]
+            if not isinstance(value, list) or not value or not all(isinstance(item, str) and item for item in value):
+                raise ValueError(f"{name} 必须是非空字符串列表。")
+            if name == "data":
+                value = [str((path.parent / item).resolve()) for item in value]
+            result.extend((option, *value))
+        elif isinstance(value, (bool, list, dict)):
+            raise ValueError(f"{name} 的值类型不正确。")
+        else:
+            if name == "output":
+                value = (path.parent / str(value)).resolve()
+            result.extend((option, str(value)))
+    return result
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse and validate the options for one experiment."""
+    incoming = list(sys.argv[1:] if argv is None else argv)
+    default_config = Path(__file__).with_name("train_config.json")
+    if not incoming and default_config.is_file():
+        incoming = ["--config", str(default_config)]
+    bootstrap = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    bootstrap.add_argument("--config", type=Path)
+    preliminary, remaining = bootstrap.parse_known_args(incoming)
+    config_args = config_to_argv(preliminary.config) if preliminary.config else []
     parser = argparse.ArgumentParser(description="运行 RAVDESS、MELD、DEAP 或 DREAMER 的情绪识别实验")
+    parser.add_argument("--config", type=Path, help="JSON 训练配置文件；无参数运行时自动读取同目录 train_config.json")
     parser.add_argument("--dataset", choices=DATASETS, required=True)
     parser.add_argument("--data", type=Path, nargs="+", help="一个或多个目录、压缩包或数据文件")
     parser.add_argument("--models", nargs="+", choices=MODELS, default=list(MODELS))
@@ -50,7 +102,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="神经网络训练设备，auto 依次检测 NVIDIA CUDA、Intel XPU、CPU；SVM 使用 CPU")
     parser.add_argument("--threads", type=int, default=4, help="PyTorch CPU 线程数")
     parser.add_argument("--output", type=Path, default=Path("results"), help="结果根目录")
-    args = parser.parse_args(argv)
+    args = parser.parse_args(config_args + remaining)
+    args.config = preliminary.config.resolve() if preliminary.config else None
     if args.dataset in EEG_DATASETS:
         args.target = args.target or "valence"
     elif args.target:
@@ -93,6 +146,7 @@ def experiment_config(args, sources):
         "batch_size": args.batch_size, "learning_rate": args.learning_rate, "patience": args.patience,
         "class_weighting": not args.unweighted, "pooling": args.pooling, "grad_clip": args.grad_clip,
         "context_window": args.context_window, "eeg_baseline": args.eeg_baseline, "svm_tune": args.svm_tune,
+        "config_file": str(args.config) if args.config else None,
         **({"text_max_len": args.text_max_len} if args.text_max_len is not None else {}),
         "sources": [str(path.resolve()) for path in sources],
     }
@@ -164,6 +218,8 @@ def save_evaluation(
 
 
 def run(args):
+    if args.config:
+        print(f"使用训练配置：{args.config}", flush=True)
     sources = args.data or default_sources(args.dataset)
     has_sequence_models = any(model != "svm" for model in args.models)
     device = "cpu"

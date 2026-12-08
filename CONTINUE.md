@@ -4,6 +4,8 @@
 
 个人训练代码现已复制到 [个人训练项目](个人训练项目/README.md)。2026-12-08 的 MELD 训练结果也已移到该目录的 `results/` 中；该结果目录被 Git 忽略。后续个人实验请在这个独立目录运行，新电脑需自行准备数据。
 
+独立项目现有可编辑的 `train_config.json`：保存参数后，直接运行该目录的 `main.py` 即可读取配置并开始训练。原仓库根目录的 `main.py` 仍使用命令行参数。
+
 ## 项目与仓库
 
 - 当前仓库是从 [SHM-white/MachineLearningEx](https://github.com/SHM-white/MachineLearningEx) 复制到 [cgxzzn/MachineLearningEx](https://github.com/cgxzzn/MachineLearningEx) 的课程项目。
