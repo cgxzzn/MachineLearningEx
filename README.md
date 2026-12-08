@@ -13,6 +13,8 @@ python -m venv .venv
 
 下文的 `python` 指安装了上述依赖的解释器。可直接用 `.\.venv\Scripts\python.exe` 执行各命令。神经网络默认按 CUDA、XPU、CPU 的顺序选择设备。Intel 显卡使用支持 XPU 的 PyTorch 构建，NVIDIA 显卡使用与驱动兼容的 CUDA 构建。可先按 [Intel XPU 安装说明](https://docs.pytorch.org/docs/stable/notes/get_start_xpu.html) 或 [PyTorch 安装选择器](https://pytorch.org/get-started/locally/) 安装相应版本，再安装其余依赖。显式指定不可用的加速设备会提示错误。SVM 始终使用 CPU。
 
+使用已有 Conda 环境时，先激活该环境，再在其中运行 `python -m pip install -r requirements.txt`。当前项目还使用 TensorBoard 显示实时曲线、tqdm 显示每批进度。
+
 只运行 `--models svm` 时可安装 NumPy、SciPy、scikit-learn 和 Matplotlib，SVM 固定使用 CPU。
 
 ## 放置数据
@@ -57,6 +59,8 @@ python main.py --dataset ravdess --data "dataset\Audio_Speech_Actors_01-24.zip" 
 - `run.json` 记录参数、环境版本、样本数及类别分布，`splits.csv` 记录样本所属划分和分组。
 - `metrics.csv` 汇总测试集 Accuracy、Macro-F1、Weighted-F1、验证集最佳轮数和模型训练与推理用时。SVM 不使用验证集轮数。
 - 各模型的分类明细、预测清单和混淆矩阵分别保存在 JSON、CSV 和 PNG 中，深度模型另有训练历史 CSV。
+- 终端会显示每批训练进度。训练期间在另一终端运行 `python -m tensorboard.main --logdir results --port 6006`，然后打开 `http://localhost:6006` 查看逐批损失和逐轮训练损失、验证 Macro-F1。每轮数据会及时写入；训练结束后还会生成 `<模型>_learning_curve.png`。
+- 神经模型每当验证 Macro-F1 提升时保存 `<模型>_best.pt`，包含最佳权重、类别、模型配置和文本词表或数值标准化参数。`load_sequence_checkpoint` 可恢复模型，`encode_checkpoint_input` 可按保存的词表或数值标准化参数准备单条输入；音频和 EEG 仍需先按 `data.py` 提取特征。SVM 保存为 `svm.joblib`，包含拟合后的分类器和预处理器；只加载自己信任的 joblib 文件。这些文件都在被 Git 忽略的 `results/` 中，不会同步到 GitHub。检查点不包含优化器状态，不能从中精确续训。
 
 深度模型默认使用有效时间步的均值池化（`--pooling mean`），梯度范数上限为 1.0。`mean_max` 拼接均值和最大值。`last` 在 BiLSTM 上使用前向和后向最终隐状态，在 CNN 和 Transformer 上取最后一个有效时间步。复现报告主表的旧设置时分两次运行，保留各模型原来的池化方式：
 

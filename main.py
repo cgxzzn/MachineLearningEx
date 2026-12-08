@@ -149,6 +149,14 @@ def save_evaluation(
     if history:
         write_csv(folder / f"{model}_history.csv", ("epoch", "train_loss", "dev_macro_f1"),
                   ((row["epoch"], row["train_loss"], row["dev_macro_f1"]) for row in history))
+        fig, axes = plt.subplots(1, 2, figsize=(10, 3.5), layout="constrained")
+        epochs = [row["epoch"] for row in history]
+        axes[0].plot(epochs, [row["train_loss"] for row in history], marker="o")
+        axes[0].set(title="Training loss", xlabel="Epoch", ylabel="Loss")
+        axes[1].plot(epochs, [row["dev_macro_f1"] for row in history], marker="o")
+        axes[1].set(title="Validation Macro-F1", xlabel="Epoch", ylabel="Macro-F1", ylim=(0, 1))
+        fig.savefig(folder / f"{model}_learning_curve.png", dpi=180)
+        plt.close(fig)
         best = max(history, key=lambda row: row["dev_macro_f1"])
         best_epoch, best_dev_macro_f1 = best["epoch"], best["dev_macro_f1"]
     print(f"{model.upper():11s} Accuracy={metrics[0]:.4f}  Macro-F1={metrics[1]:.4f}  Weighted-F1={metrics[2]:.4f}")
@@ -160,7 +168,7 @@ def run(args):
     has_sequence_models = any(model != "svm" for model in args.models)
     device = "cpu"
     device_name = platform.processor() or platform.machine()
-    libraries = ["numpy", "scipy", "scikit-learn", "matplotlib"]
+    libraries = ["numpy", "scipy", "scikit-learn", "matplotlib", "joblib"]
     try:
         import torch
     except ImportError as exc:
@@ -173,7 +181,7 @@ def run(args):
 
         torch.set_num_threads(args.threads)
         device, device_name = select_device(torch, args.device)
-        libraries.append("torch")
+        libraries.extend(("torch", "tensorboard", "tqdm"))
     print(f"读取 {args.dataset.upper()} 数据", flush=True)
     samples, classes = load_dataset(args.dataset, sources, args.target,
                                     context_window=args.context_window, eeg_baseline=args.eeg_baseline)
@@ -186,6 +194,8 @@ def run(args):
     folder.mkdir()
     sizes = {name: len(subset) for name, subset in splits.items()}
     print(f"样本数 {sizes}，运行设备 {device}（{device_name}），结果目录 {folder.resolve()}", flush=True)
+    if has_sequence_models:
+        print(f"实时曲线目录：{(folder / 'tensorboard').resolve()}", flush=True)
     text = args.dataset == "meld"
     max_seq_len = None
     if has_sequence_models:
@@ -199,6 +209,7 @@ def run(args):
         "model_devices": {model: "cpu" if model == "svm" else device for model in args.models},
         "max_seq_len": max_seq_len,
         "model_params": {},
+        "model_files": {},
         "svm_info": None,
         "sizes": sizes,
         "class_counts": {name: dict(Counter(sample.label for sample in subset)) for name, subset in splits.items()},
@@ -216,17 +227,21 @@ def run(args):
         start = time.perf_counter()
         best_dev_macro_f1 = None
         if model == "svm":
+            model_file = folder / "svm.joblib"
             predicted, history, info = svm_predictions(splits, classes, text, not args.unweighted, args.seed,
-                                                       tune=args.svm_tune)
+                                                       tune=args.svm_tune, save_path=model_file)
             run_info["svm_info"] = info
             best_dev_macro_f1 = info["svm_dev_macro_f1"]
             params = None
         else:
-            predicted, history, params = train_sequence(model, prepared, labels, classes, args, device)
+            model_file = folder / f"{model}_best.pt"
+            predicted, history, params = train_sequence(model, prepared, labels, classes, args, device,
+                                                        folder, config["target"])
         elapsed = time.perf_counter() - start
         results.append(save_evaluation(folder, model, elapsed, classes, splits["test"],
                                        labels["test"], predicted, history, best_dev_macro_f1))
         run_info["model_params"][model] = params
+        run_info["model_files"][model] = model_file.name
         write_json(folder / "run.json", run_info)
         write_csv(folder / "metrics.csv", ("model", "accuracy", "macro_f1", "weighted_f1",
                                            "best_epoch", "best_dev_macro_f1", "elapsed_seconds"), results)

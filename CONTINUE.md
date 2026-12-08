@@ -6,7 +6,7 @@
 
 - 当前仓库是从 [SHM-white/MachineLearningEx](https://github.com/SHM-white/MachineLearningEx) 复制到 [cgxzzn/MachineLearningEx](https://github.com/cgxzzn/MachineLearningEx) 的课程项目。
 - 项目比较线性 SVM、CNN、BiLSTM 和 Transformer 在 MELD 文本、RAVDESS 语音与歌唱、DEAP 和 DREAMER 脑电数据上的情绪识别表现。入口是 `main.py`，数据读取和特征处理在 `data.py`，模型实现在 `models.py`、`sequence_models.py`。
-- 原仓库提供实验代码和课程报告，没有发布可直接加载的训练权重。当前代码会输出指标、预测、混淆矩阵和运行信息，但不会持久化训练好的模型参数。如需得到可复用的模型文件，应先实现保存与加载，并保留相应的预处理、类别和词表信息。
+- 原仓库提供实验代码和课程报告，没有发布可直接加载的训练权重。当前分支已新增训练进度条、TensorBoard 曲线及模型保存：神经模型保存最佳验证权重和预处理元数据，SVM 保存拟合后的分类器及预处理器。训练仍需自己运行；保存文件位于被忽略的 `results/` 中。
 
 ## 数据与同步边界
 
@@ -17,7 +17,7 @@
 
 ## 新电脑与建议实践
 
-- 用户表示另一台电脑有 NVIDIA RTX 4060（8 GB 显存）和 16 GB 内存。到那台电脑后，先核实 Python、依赖和 `torch.cuda.is_available()`，再用 `--device cuda`。`requirements.txt` 列出了项目依赖。
+- 用户表示另一台电脑有 NVIDIA RTX 4060（8 GB 显存）和 16 GB 内存。到那台电脑后，先核实 Python、依赖和 `torch.cuda.is_available()`，再用 `--device cuda`。`requirements.txt` 列出了项目依赖。旧电脑的 `pattern-lab311` 环境已安装 PyTorch CPU 版、TensorBoard 和 tqdm；这些安装不会随 GitHub 仓库迁移。
 - 建议先弄清组员模型的架构、数据集、标签、预处理和代码版本，然后亲自完成一次从数据读取到测试评估的训练。可先用 MELD 跑 SVM 和 CNN，再决定是否复现其他模型及数据集。
 - 示例命令（在新电脑确认依赖、数据路径与 CUDA 后运行）：
 

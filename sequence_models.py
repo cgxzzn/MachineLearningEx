@@ -1,6 +1,8 @@
 """Preprocess sequences and train the PyTorch emotion classifiers."""
 
+import os
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -8,7 +10,9 @@ from sklearn.metrics import f1_score
 from sklearn.preprocessing import StandardScaler
 from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence, pad_sequence
+from torch.utils.tensorboard import SummaryWriter
 from torch.utils.data import DataLoader
+from tqdm.auto import tqdm
 
 from models import EpochMetrics, seed_everything, tokenize
 
@@ -28,6 +32,8 @@ def prepare_sequences(splits, classes, text, context_window=0, text_max_len=None
         counts = Counter(token for sample in splits["train"] for token in tokenize(sample.value))
         vocab = {token: index for index, (token, _) in enumerate(counts.most_common(19998), start=2)}
         input_size = len(vocab) + 2
+        preprocessing = {"kind": "text", "vocab": vocab, "max_len": max_len,
+                         "take_last": context_window > 0}
 
         def encode(value):
             tokens = [vocab.get(token, 1) for token in tokenize(value)[token_slice]]
@@ -37,6 +43,8 @@ def prepare_sequences(splits, classes, text, context_window=0, text_max_len=None
         for sample in splits["train"]:
             scaler.partial_fit(sample.value)
         input_size = scaler.n_features_in_
+        preprocessing = {"kind": "numeric", "mean": scaler.mean_.tolist(),
+                         "scale": scaler.scale_.tolist()}
 
         def encode(value):
             return torch.from_numpy(scaler.transform(value).astype(np.float32, copy=False))
@@ -45,7 +53,7 @@ def prepare_sequences(splits, classes, text, context_window=0, text_max_len=None
         name: [(encode(sample.value), classes.index(sample.label)) for sample in subset]
         for name, subset in splits.items()
     }
-    return sequences, input_size
+    return sequences, input_size, preprocessing
 
 
 def collate(batch):
@@ -126,9 +134,56 @@ def predict(model, loader, device):
                                for values, lengths, _ in loader])
 
 
-def train_sequence(model_name, prepared, labels, classes, args, device) -> tuple[np.ndarray, list[EpochMetrics], int]:
-    """Fit one seeded sequence model and return test predictions, history and trainable size."""
-    sequences, input_size = prepared
+def load_sequence_checkpoint(path: Path, device: str = "cpu") -> tuple[SequenceClassifier, dict]:
+    """Rebuild a trained classifier and return its preprocessing metadata."""
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    if checkpoint.get("format_version") != 1 or checkpoint.get("model_name") not in ("cnn", "lstm", "transformer"):
+        raise ValueError("不支持的模型权重格式。")
+    model = SequenceClassifier(checkpoint["model_name"], checkpoint["dataset"] == "meld",
+                               checkpoint["input_size"], len(checkpoint["classes"]),
+                               checkpoint["pooling"])
+    model.load_state_dict(checkpoint["model_state_dict"])
+    return model.to(device).eval(), checkpoint
+
+
+def encode_checkpoint_input(checkpoint: dict, value: str | np.ndarray) -> tuple[torch.Tensor, torch.Tensor]:
+    """Apply the saved text vocabulary or numeric scaler to one feature sequence."""
+    preprocessing = checkpoint["preprocessing"]
+    if preprocessing["kind"] == "text":
+        if not isinstance(value, str):
+            raise ValueError("文本模型需要输入文本。")
+        tokens = tokenize(value)
+        limit = preprocessing["max_len"]
+        tokens = tokens[-limit:] if preprocessing["take_last"] else tokens[:limit]
+        encoded = torch.tensor([preprocessing["vocab"].get(token, 1) for token in tokens] or [1],
+                               dtype=torch.long)
+    elif preprocessing["kind"] == "numeric":
+        values = np.asarray(value)
+        if values.ndim != 2 or values.shape[1] != checkpoint["input_size"] or len(values) == 0:
+            raise ValueError("数值模型需要非空的二维特征序列，列数须与训练时一致。")
+        mean = np.asarray(preprocessing["mean"])
+        scale = np.asarray(preprocessing["scale"])
+        encoded = torch.from_numpy(((values - mean) / scale).astype(np.float32))
+    else:
+        raise ValueError("不支持的预处理格式。")
+    return encoded.unsqueeze(0), torch.tensor([len(encoded)], dtype=torch.long)
+
+
+def save_sequence_checkpoint(path: Path, checkpoint: dict) -> None:
+    """Replace the best checkpoint only after the new one is fully written."""
+    temporary_path = path.with_suffix(path.suffix + ".tmp")
+    try:
+        torch.save(checkpoint, temporary_path)
+        os.replace(temporary_path, path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+
+def train_sequence(
+    model_name, prepared, labels, classes, args, device, output_dir: Path, target: str,
+) -> tuple[np.ndarray, list[EpochMetrics], int]:
+    """Fit a seeded model, log progress, and save the best validation checkpoint."""
+    sequences, input_size, preprocessing = prepared
     seed_everything(args.seed, torch)
     generator = torch.Generator().manual_seed(args.seed)
     loaders = {
@@ -147,34 +202,57 @@ def train_sequence(model_name, prepared, labels, classes, args, device) -> tuple
     best_state = None
     history: list[EpochMetrics] = []
     stale = 0
-    for epoch in range(1, args.epochs + 1):
-        model.train()
-        total_loss = torch.zeros((), device=device)
-        total_weight = torch.zeros((), device=device)
-        for values, lengths, targets in loaders["train"]:
-            targets = targets.to(device)
-            optimizer.zero_grad()
-            logits = model(values.to(device), lengths)
-            loss_sum = criterion(logits, targets)
-            weight_sum = weighted[targets].sum()
-            (loss_sum / weight_sum).backward()
-            if args.grad_clip > 0:
-                torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
-            optimizer.step()
-            total_loss += loss_sum.detach()
-            total_weight += weight_sum
-        predictions = predict(model, loaders["dev"], device)
-        score = f1_score(labels["dev"], predictions, labels=np.arange(len(classes)), average="macro", zero_division=0)
-        history.append({"epoch": epoch, "train_loss": (total_loss / total_weight).item(), "dev_macro_f1": score})
-        print(f"  {model_name} epoch {epoch:02d}/{args.epochs}  dev Macro-F1 {score:.4f}", flush=True)
-        if score > best_score:
-            best_score = score
-            best_state = {name: tensor.detach().cpu().clone() for name, tensor in model.state_dict().items()}
-            stale = 0
-        else:
-            stale += 1
-            if stale >= args.patience:
-                break
+    checkpoint_path = output_dir / f"{model_name}_best.pt"
+    global_step = 0
+    with SummaryWriter(log_dir=str(output_dir / "tensorboard" / model_name), flush_secs=5) as writer:
+        for epoch in range(1, args.epochs + 1):
+            model.train()
+            total_loss = torch.zeros((), device=device)
+            total_weight = torch.zeros((), device=device)
+            with tqdm(loaders["train"], desc=f"{model_name} epoch {epoch}/{args.epochs}",
+                      unit="batch", leave=False) as progress:
+                for values, lengths, targets in progress:
+                    targets = targets.to(device)
+                    optimizer.zero_grad()
+                    logits = model(values.to(device), lengths)
+                    loss_sum = criterion(logits, targets)
+                    weight_sum = weighted[targets].sum()
+                    batch_loss = loss_sum / weight_sum
+                    batch_loss.backward()
+                    if args.grad_clip > 0:
+                        torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+                    optimizer.step()
+                    total_loss += loss_sum.detach()
+                    total_weight += weight_sum
+                    global_step += 1
+                    writer.add_scalar("train/batch_loss", batch_loss.detach().item(), global_step)
+                    progress.set_postfix(loss=f"{(total_loss / total_weight).item():.4f}")
+            predictions = predict(model, loaders["dev"], device)
+            score = float(f1_score(labels["dev"], predictions, labels=np.arange(len(classes)),
+                                   average="macro", zero_division=0))
+            epoch_loss = (total_loss / total_weight).item()
+            history.append({"epoch": epoch, "train_loss": epoch_loss, "dev_macro_f1": score})
+            writer.add_scalar("train/epoch_loss", epoch_loss, epoch)
+            writer.add_scalar("dev/macro_f1", score, epoch)
+            writer.flush()
+            print(f"  {model_name} epoch {epoch:02d}/{args.epochs}  dev Macro-F1 {score:.4f}", flush=True)
+            if score > best_score:
+                best_score = score
+                best_state = {name: tensor.detach().cpu().clone() for name, tensor in model.state_dict().items()}
+                checkpoint = {
+                    "format_version": 1, "model_name": model_name, "dataset": args.dataset,
+                    "target": target, "classes": list(classes), "input_size": input_size,
+                    "pooling": args.pooling, "preprocessing": preprocessing,
+                    "context_window": args.context_window, "eeg_baseline": args.eeg_baseline,
+                    "seed": args.seed, "best_epoch": epoch, "best_dev_macro_f1": score,
+                    "model_state_dict": best_state,
+                }
+                save_sequence_checkpoint(checkpoint_path, checkpoint)
+                stale = 0
+            else:
+                stale += 1
+                if stale >= args.patience:
+                    break
     if best_state is not None:
         model.load_state_dict(best_state)
     return predict(model, loaders["test"], device), history, model_params

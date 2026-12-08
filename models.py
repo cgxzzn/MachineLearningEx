@@ -3,9 +3,11 @@
 import random
 import re
 from collections.abc import Mapping, Sequence
+from pathlib import Path
 from types import ModuleType
 from typing import TypedDict
 
+import joblib
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import f1_score
@@ -56,7 +58,7 @@ class SVMInfo(TypedDict):
 
 def svm_predictions(
     splits: Mapping[str, Sequence[Sample]], classes: Sequence[str], text: bool,
-    weighted: bool, seed: int, tune: bool = False,
+    weighted: bool, seed: int, tune: bool = False, save_path: Path | None = None,
 ) -> tuple[np.ndarray, list[EpochMetrics], SVMInfo]:
     """Fit on train, optionally select C on dev, and predict the held-out test set."""
     def features(subset: Sequence[Sample]):
@@ -95,4 +97,7 @@ def svm_predictions(
                 best, best_score = candidate, candidate_score
 
     predictions = best.predict(preprocessor.transform(features(splits["test"])))
+    if save_path is not None:
+        joblib.dump({"model": best, "preprocessor": preprocessor,
+                     "classes": tuple(classes), "text": text}, save_path)
     return predictions, [], {"svm_best_c": best.C, "svm_dev_macro_f1": best_score}
