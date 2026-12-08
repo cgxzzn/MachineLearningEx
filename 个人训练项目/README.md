@@ -33,3 +33,20 @@ python -m tensorboard.main --logdir results --port 6006
 每次运行会在 `results/<数据集>/<任务>/seed-<种子>-<随机后缀>/` 下新建目录。`metrics.csv` 是主要指标，`run.json` 记录参数与环境，`splits.csv` 记录样本划分。神经模型会生成训练曲线 PNG 和最佳验证权重 `<模型>_best.pt`；SVM 保存为 `svm.joblib`。`sequence_models.py` 提供 `load_sequence_checkpoint` 和 `encode_checkpoint_input`，用于恢复神经模型及其训练时的词表或标准化参数。只加载自己信任的 joblib 文件。
 
 第一次个人实验的记录见 [实验记录](实验记录.md)。`results/` 已被 Git 忽略，结果和权重只留在本机；迁移到另一台电脑时需单独复制。
+# 组员实验复现
+
+`teammate_experiments.json` 固定了组员结果目录中 benchmark 与 ablations 的 102 项配置，合计 279 个模型结果。`reproduce_teammate.py` 按清单依次运行，将组员的 XPU 设备映射为本机 CPU，数据从仓库根目录的 `数据/` 读取。由于设备、软件版本和随机性不同，复现指标可能有差别。组员的硬件性能测试需要其 Intel XPU，不包含在此清单。
+
+先检查清单及数据：
+
+```powershell
+& 'C:\Users\26245\.conda\envs\pattern-lab311\python.exe' .\reproduce_teammate.py --dry-run
+```
+
+运行或中断后续跑：
+
+```powershell
+& 'C:\Users\26245\.conda\envs\pattern-lab311\python.exe' -u .\reproduce_teammate.py
+```
+
+结果保存在 `results/组员实验复现/`。每项有 `status.json`、`console.log` 和 `attempt-001/` 下的训练输出；全部结束后生成 `任务状态.csv`、`模型指标.csv`。失败项目默认跳过，排查日志后可加 `--retry-failed` 重试。该目录已被 `.gitignore` 排除。

@@ -1,0 +1,2630 @@
+{
+  "description": "Teammate benchmark and ablation configs (102 jobs); device mapped to local CPU.",
+  "jobs": [
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-101-b9285a922f4f",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-101-b9285a922f4f/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "lstm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-17-abf012e853c1",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-17-abf012e853c1/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "lstm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-202-c3556a58f747",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-202-c3556a58f747/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "lstm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-42-19bdd8f92ecc",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-42-19bdd8f92ecc/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "lstm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-73-04e95bb3fe25",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess/speech/seed-73-04e95bb3fe25/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "lstm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-101-23314f5022e7",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-101-23314f5022e7/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "lstm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-17-a0c9c8b38b63",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-17-a0c9c8b38b63/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "lstm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-202-bf8aeba26665",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-202-bf8aeba26665/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "lstm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-42-7c0692189810",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-42-7c0692189810/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "lstm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-73-b4bb67fd1bfd",
+      "source_run": "模型/MachineLearningEx/results/ablations/bilstm_pooling/last_noclip/ravdess-song/song/seed-73-b4bb67fd1bfd/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "lstm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "last",
+        "grad_clip": 0.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/arousal/seed-101-cc010aadff6e",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/arousal/seed-101-cc010aadff6e/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/arousal/seed-17-6686d01777c5",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/arousal/seed-17-6686d01777c5/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/arousal/seed-202-dd1ffd11461d",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/arousal/seed-202-dd1ffd11461d/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/arousal/seed-42-abd8e6b66392",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/arousal/seed-42-abd8e6b66392/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/arousal/seed-73-b98328838925",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/arousal/seed-73-b98328838925/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/valence/seed-101-57bba9966442",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/valence/seed-101-57bba9966442/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/valence/seed-17-e2beaa313ab5",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/valence/seed-17-e2beaa313ab5/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/valence/seed-202-6359218b05b4",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/valence/seed-202-6359218b05b4/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/valence/seed-42-3d508d21c1d8",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/valence/seed-42-3d508d21c1d8/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/deap/valence/seed-73-696b813816f9",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/deap/valence/seed-73-696b813816f9/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/arousal/seed-101-91ad4516b2b1",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/arousal/seed-101-91ad4516b2b1/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/arousal/seed-17-4dae66f432fc",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/arousal/seed-17-4dae66f432fc/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/arousal/seed-202-2225e7c75675",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/arousal/seed-202-2225e7c75675/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/arousal/seed-42-601520831bb8",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/arousal/seed-42-601520831bb8/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/arousal/seed-73-203455ff7066",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/arousal/seed-73-203455ff7066/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/valence/seed-101-8bb904663bd0",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/valence/seed-101-8bb904663bd0/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/valence/seed-17-b1ae2bff12c9",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/valence/seed-17-b1ae2bff12c9/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/valence/seed-202-7f487bb3e487",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/valence/seed-202-7f487bb3e487/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/valence/seed-42-8be547d6e9c8",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/valence/seed-42-8be547d6e9c8/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/eeg_baseline/dreamer/valence/seed-73-6a3ec95b4f39",
+      "source_run": "模型/MachineLearningEx/results/ablations/eeg_baseline/dreamer/valence/seed-73-6a3ec95b4f39/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": true,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/meld_context/meld/utterance/seed-17-323dae5fff45",
+      "source_run": "模型/MachineLearningEx/results/ablations/meld_context/meld/utterance/seed-17-323dae5fff45/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 2,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/meld_context/meld/utterance/seed-42-f4f4e20062a2",
+      "source_run": "模型/MachineLearningEx/results/ablations/meld_context/meld/utterance/seed-42-f4f4e20062a2/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 2,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/meld_context/meld/utterance/seed-73-9315f44b5b38",
+      "source_run": "模型/MachineLearningEx/results/ablations/meld_context/meld/utterance/seed-73-9315f44b5b38/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 2,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/arousal/seed-101-961b28770c65",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/arousal/seed-101-961b28770c65/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/arousal/seed-17-eaa193669734",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/arousal/seed-17-eaa193669734/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/arousal/seed-202-c2951f11dbe1",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/arousal/seed-202-c2951f11dbe1/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/arousal/seed-42-b3423b8459c9",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/arousal/seed-42-b3423b8459c9/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/arousal/seed-73-b93c05c3f608",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/arousal/seed-73-b93c05c3f608/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/valence/seed-101-690558b8a5a5",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/valence/seed-101-690558b8a5a5/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/valence/seed-17-c673ea38658d",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/valence/seed-17-c673ea38658d/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/valence/seed-202-781b3135c5cb",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/valence/seed-202-781b3135c5cb/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/valence/seed-42-b31652ac57d5",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/valence/seed-42-b31652ac57d5/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/deap/valence/seed-73-5a7b1271d4fc",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/deap/valence/seed-73-5a7b1271d4fc/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/arousal/seed-101-3bdd3cde1a24",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/arousal/seed-101-3bdd3cde1a24/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/arousal/seed-17-e500f1cc9103",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/arousal/seed-17-e500f1cc9103/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/arousal/seed-202-9d961ed80013",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/arousal/seed-202-9d961ed80013/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/arousal/seed-42-e3c7539898eb",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/arousal/seed-42-e3c7539898eb/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/arousal/seed-73-b8517af1dba2",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/arousal/seed-73-b8517af1dba2/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/valence/seed-101-dcc09c3c5b34",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/valence/seed-101-dcc09c3c5b34/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/valence/seed-17-0b3df076ed7e",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/valence/seed-17-0b3df076ed7e/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/valence/seed-202-1546437f9527",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/valence/seed-202-1546437f9527/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/valence/seed-42-ad6502e21fb7",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/valence/seed-42-ad6502e21fb7/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/dreamer/valence/seed-73-ce5661be8165",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/dreamer/valence/seed-73-ce5661be8165/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/meld/utterance/seed-17-bb9237c10375",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/meld/utterance/seed-17-bb9237c10375/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/meld/utterance/seed-42-dd7915bd5a27",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/meld/utterance/seed-42-dd7915bd5a27/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/meld/utterance/seed-73-68ede3c497ac",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/meld/utterance/seed-73-68ede3c497ac/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess/speech/seed-101-11f83e74975e",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess/speech/seed-101-11f83e74975e/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess/speech/seed-17-325bf5de2ffe",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess/speech/seed-17-325bf5de2ffe/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess/speech/seed-202-c462a2ec6090",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess/speech/seed-202-c462a2ec6090/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess/speech/seed-42-f4460d02f537",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess/speech/seed-42-f4460d02f537/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess/speech/seed-73-304eb9b7aab1",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess/speech/seed-73-304eb9b7aab1/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess-song/song/seed-101-0e01e7fc5caa",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess-song/song/seed-101-0e01e7fc5caa/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess-song/song/seed-17-43f789db33fb",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess-song/song/seed-17-43f789db33fb/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess-song/song/seed-202-cd0c6d5c247e",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess-song/song/seed-202-cd0c6d5c247e/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess-song/song/seed-42-60075982754d",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess-song/song/seed-42-60075982754d/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/svm_tune/ravdess-song/song/seed-73-43309e884ff4",
+      "source_run": "模型/MachineLearningEx/results/ablations/svm_tune/ravdess-song/song/seed-73-43309e884ff4/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": true
+      }
+    },
+    {
+      "id": "ablations/unweighted/meld/utterance/seed-17-2ccd21001b8b",
+      "source_run": "模型/MachineLearningEx/results/ablations/unweighted/meld/utterance/seed-17-2ccd21001b8b/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": false,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/unweighted/meld/utterance/seed-42-080c501ecec8",
+      "source_run": "模型/MachineLearningEx/results/ablations/unweighted/meld/utterance/seed-42-080c501ecec8/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": false,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "ablations/unweighted/meld/utterance/seed-73-e3245ce1676e",
+      "source_run": "模型/MachineLearningEx/results/ablations/unweighted/meld/utterance/seed-73-e3245ce1676e/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": false,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/arousal/seed-101-97223bd29e22",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/arousal/seed-101-97223bd29e22/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/arousal/seed-17-07699ffef937",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/arousal/seed-17-07699ffef937/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/arousal/seed-202-c7fc005d77d9",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/arousal/seed-202-c7fc005d77d9/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/arousal/seed-42-af55c008e001",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/arousal/seed-42-af55c008e001/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/arousal/seed-73-cebed4b3f814",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/arousal/seed-73-cebed4b3f814/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/valence/seed-101-e274cc22973b",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/valence/seed-101-e274cc22973b/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/valence/seed-17-0ff706c12592",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/valence/seed-17-0ff706c12592/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/valence/seed-202-188a65706877",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/valence/seed-202-188a65706877/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/valence/seed-42-ff37e58a83f0",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/valence/seed-42-ff37e58a83f0/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/deap/valence/seed-73-4a1576842788",
+      "source_run": "模型/MachineLearningEx/results/benchmark/deap/valence/seed-73-4a1576842788/run.json",
+      "config": {
+        "dataset": "deap",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/arousal/seed-101-d490b1168d57",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/arousal/seed-101-d490b1168d57/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/arousal/seed-17-647714c3e152",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/arousal/seed-17-647714c3e152/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/arousal/seed-202-a5af78b90325",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/arousal/seed-202-a5af78b90325/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/arousal/seed-42-3dee4aacd5b5",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/arousal/seed-42-3dee4aacd5b5/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/arousal/seed-73-5759ab3c0fb8",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/arousal/seed-73-5759ab3c0fb8/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "arousal",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/valence/seed-101-8144f387b744",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/valence/seed-101-8144f387b744/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/valence/seed-17-b0b174ae21c3",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/valence/seed-17-b0b174ae21c3/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/valence/seed-202-2a729d259873",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/valence/seed-202-2a729d259873/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/valence/seed-42-abb55470c6f5",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/valence/seed-42-abb55470c6f5/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/dreamer/valence/seed-73-beb9324017b6",
+      "source_run": "模型/MachineLearningEx/results/benchmark/dreamer/valence/seed-73-beb9324017b6/run.json",
+      "config": {
+        "dataset": "dreamer",
+        "target": "valence",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/meld/utterance/seed-17-e8bf1d46ff22",
+      "source_run": "模型/MachineLearningEx/results/benchmark/meld/utterance/seed-17-e8bf1d46ff22/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/meld/utterance/seed-42-602c6e7d8c6b",
+      "source_run": "模型/MachineLearningEx/results/benchmark/meld/utterance/seed-42-602c6e7d8c6b/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/meld/utterance/seed-73-c927947a5c84",
+      "source_run": "模型/MachineLearningEx/results/benchmark/meld/utterance/seed-73-c927947a5c84/run.json",
+      "config": {
+        "dataset": "meld",
+        "target": "utterance",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess/speech/seed-101-f064ae8125b2",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess/speech/seed-101-f064ae8125b2/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess/speech/seed-17-4c2e99e5e19a",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess/speech/seed-17-4c2e99e5e19a/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess/speech/seed-202-6bde110d8297",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess/speech/seed-202-6bde110d8297/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess/speech/seed-42-3bab54be44fd",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess/speech/seed-42-3bab54be44fd/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess/speech/seed-73-4b596e7baa9b",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess/speech/seed-73-4b596e7baa9b/run.json",
+      "config": {
+        "dataset": "ravdess",
+        "target": "speech",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess-song/song/seed-101-20bed47dfc7f",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess-song/song/seed-101-20bed47dfc7f/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 101,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess-song/song/seed-17-9c5741465684",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess-song/song/seed-17-9c5741465684/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 17,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess-song/song/seed-202-01e70c6a42d8",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess-song/song/seed-202-01e70c6a42d8/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 202,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess-song/song/seed-42-3692e96a6aa6",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess-song/song/seed-42-3692e96a6aa6/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 42,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    },
+    {
+      "id": "benchmark/ravdess-song/song/seed-73-1f435da2556c",
+      "source_run": "模型/MachineLearningEx/results/benchmark/ravdess-song/song/seed-73-1f435da2556c/run.json",
+      "config": {
+        "dataset": "ravdess-song",
+        "target": "song",
+        "models": [
+          "svm",
+          "cnn",
+          "lstm",
+          "transformer"
+        ],
+        "seed": 73,
+        "threads": 4,
+        "epochs": 25,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "patience": 5,
+        "class_weighting": true,
+        "pooling": "mean",
+        "grad_clip": 1.0,
+        "context_window": 0,
+        "text_max_len": null,
+        "eeg_baseline": false,
+        "svm_tune": false
+      }
+    }
+  ]
+}
